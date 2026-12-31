@@ -1,0 +1,6 @@
+1. Na GitHub w repo geneo utwórz folder geneo-test i wgraj do niego index.html oraz icon.png i .nomedia. Nie zastępuj głównych plików.
+2. Na koncie właściciela Geneo otwórz script.google.com, nowy projekt, wklej Code.gs. Uruchom setup raz i zaakceptuj uprawnienia. Powstanie oddzielny plik testowy poza folderem rodzinnym.
+3. Wdróż > Nowe wdrożenie > Aplikacja internetowa. Wykonuj jako: ja. Dostęp: każdy (także bez logowania do samego Apps Script; skrypt sprawdza token Google). Skopiuj URL /exec.
+4. Otwórz https://drzewiczjaroslaw.github.io/geneo/geneo-test/ i wklej URL. Zaloguj się kontem administratora. Utwórz zaproszenie na inne konto Google. Otwórz link na drugim koncie, zaloguj się. Dodaj osobę testową, odśwież na pierwszym koncie.
+5. Sprawdź dostęp do pliku Drive i odbierz dostęp drugiemu kontu z panelu. Ponowne logowanie powinno zostać odrzucone. Nie używaj prawdziwych danych rodzinnych.
+Uwaga: test zapisuje przez Apps Script, nie przez dotychczasowy mechanizm Picker. Integracja synchronizacji Geneo wymaga osobnego testu. Google tokeninfo służy tutaj do prototypu; przed produkcją potrzebna jest weryfikacja tokenów odpowiednia dla produkcji, ochrona przed nadużyciami i audyt. Jeżeli logowanie jest ograniczone do użytkowników testowych w Google Cloud, dodaj drugie konto do listy testowej. Nie udostępniaj skryptu do edycji.
