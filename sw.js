@@ -1,5 +1,5 @@
-const CACHE='geneo-shell-37';
-const SHELL=['./','./index.html','./config.js','./app.js?v=37','./icon.png','./icon512.png','./rings.png','./divorce.png','./start.mp4','./manifest.json'];
+const CACHE='geneo-shell-38';
+const SHELL=['./','./index.html','./config.js','./app.js?v=38','./icon.png','./icon512.png','./rings.png','./divorce.png','./start.mp4','./manifest.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('geneo-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;const nav=e.request.mode==='navigate';const allowed=SHELL.some(x=>new URL(x,self.registration.scope).href===u.href);if(!nav&&!allowed)return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:'reload'});if(r.ok)await c.put(nav?new URL('./',self.registration.scope).href:e.request,r.clone());return r}catch(err){return await c.match(nav?new URL('./',self.registration.scope).href:e.request)||Response.error()}})())});
